@@ -102,6 +102,8 @@ h1 small{display:block;font-size:.5em;font-weight:700;color:var(--muted);margin-
 .badge.indiv{background:var(--indiv-soft);color:var(--indiv)}
 .hw{font-size:.92rem;background:var(--warn-soft);border-radius:6px;padding:8px 12px}
 .hw b{color:var(--warn)}
+.notice{border:2px solid var(--warn);background:var(--warn-soft);border-radius:8px;padding:12px 16px;font-size:.95rem}
+.notice b{color:var(--warn)}
 .hw:has(+ .hw-list){border-bottom-left-radius:0;border-bottom-right-radius:0}
 .hw-list{margin:-8px 0 0;padding:0 12px 10px 2.2em;background:var(--warn-soft);border-radius:0 0 6px 6px;font-size:.92rem;display:flex;flex-direction:column;gap:2px}
 .hint{font-size:.92rem;color:var(--muted)}
@@ -194,13 +196,14 @@ footer{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padd
   <h2>授業の進め方 <span class="en">Format</span></h2>
   <div class="facts">
     <div class="fact"><div class="k">1コマ</div><div class="v">45分＋休憩5分</div></div>
-    <div class="fact"><div class="k">全体</div><div class="v">3日間・12コマ</div></div>
+    <div class="fact"><div class="k">全体</div><div class="v">2日間・8コマ</div></div>
     <div class="fact"><div class="k">1日の流れ</div><div class="v">3限・4限 × 前半／後半</div></div>
   </div>
+  <p class="notice"><b>日程変更のお知らせ：</b>3日目（12/11）の授業はなくなりました。2日目の議事録の締切は<b>12/18（金）10:00</b>、最終提出物（作文・ppt・レポート）の締切は、すべて<b>2027年1月23日（土）正午</b>です。3日目に予定していた内容は、下の「最終提出」にまとめています。</p>
   <p class="bring"><b>提出のルール：</b>事前課題（前回の事後課題・宿題を含む）は、<b>授業日の午前10時まで</b>に、<b>Classroom上に作成されたフォーム</b>から提出します。授業が始まる時刻ではなく、<b>その日の朝10時</b>が締切です。</p>
   <p class="bring"><b>持ち物：</b>PC、筆記用具、ノート。議事録やスライドは<b>WordやPowerPointで作り、PDFに変換して提出</b>します。提出物はゼミの学生と教員（石澤先生・野邑）で共有するので、プライバシーやモラルに注意してください。</p>
   <nav class="daynav" aria-label="日ごとの内容へ移動">
-    <a href="#rules">提出・質問のルール</a><a href="#day1">1日目</a><a href="#day2">2日目</a><a href="#day3">3日目</a><a href="#submit">提出物一覧</a><a href="#contest">応募の注意</a>
+    <a href="#rules">提出・質問のルール</a><a href="#day1">1日目</a><a href="#day2">2日目</a><a href="#final">最終提出</a><a href="#submit">提出物一覧</a><a href="#contest">応募の注意</a>
   </nav>
 </section>
 
@@ -208,7 +211,7 @@ footer{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padd
   <h2>提出・質問のルール <span class="en">Rules</span></h2>
   <dl class="qa">
     <dt>提出方法</dt>
-    <dd>すべての提出物は、<b>Classroom上に作成されるフォーム</b>から提出します。各回の締切は授業日の午前10時です。</dd>
+    <dd>すべての提出物は、<b>Classroom上に作成されるフォーム</b>から提出します。締切は課題ごとにこのページとフォームで示します（授業日の事前課題は、その日の午前10時）。</dd>
     <dt>ファイル名</dt>
     <dd>1日目の事前課題以外のファイル名は、<b>各回のフォームで指示します</b>。提出のたびに、必ずフォームの指示を確認してください。</dd>
     <dt>グループの提出物</dt>
@@ -218,7 +221,7 @@ footer{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padd
     <dt>作文の書式</dt>
     <dd>論文コンクールの書式に合わせます（3200字以内、参考文献は字数に含めない）。Wordで書いたファイルを<b>PDFに変換</b>して提出します。</dd>
     <dt>最終提出</dt>
-    <dd>2027年1月25日（月）正午まで。専用のフォームを用意します。授業中にグループで提出した議事録やpptは<b>再提出不要</b>です。</dd>
+    <dd>すべての最終提出物は<b>2027年1月23日（土）正午</b>まで。専用のフォームを用意します。授業中にグループで提出した議事録やpptは<b>再提出不要</b>です。</dd>
     <dt>遅刻・欠席・締切遅れ</dt>
     <dd>通常の授業と同様に扱い、採点します。</dd>
     <dt>授業時間</dt>
@@ -316,69 +319,48 @@ footer{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padd
     <li class="slot"><div class="when">3限 前半<span class="koma">コマ 5</span></div><div class="body">
       <span class="badge">グループ</span>
       <p>発展調査のpptをグループごとに発表。教員が講評・コメントします。</p>
-      <p class="hw"><b>宿題（個人）</b> この発表で受けた講評・コメントを踏まえて、最終提出物の「4つのキーワードについてのレポート」（<b>各テーマA4で3枚、計12枚</b>をpptで作り、<b>1つのPDFファイル</b>に変換）に取り組む。締切は<b>2027年1月25日（月）正午</b>。構成などの詳細は<a href="#day3">3日目の事後課題</a>を参照。</p>
+      <p class="hw"><b>宿題（個人）</b> この発表で受けた講評・コメントを踏まえて、最終提出物の「4つのキーワードについてのレポート」（<b>各テーマA4で3枚、計12枚</b>をpptで作り、<b>1つのPDFファイル</b>に変換）に取り組む。締切は<b>2027年1月23日（土）正午</b>。構成などの詳細は<a href="#final">最終提出</a>を参照。</p>
     </div></li>
     <li class="slot"><div class="when">3限 後半<span class="koma">コマ 6</span></div><div class="body">
       <span class="badge">グループ</span>
       <p>4つの技術を使って、課題や将来への不安を解決できないか議論する。</p>
-      <p class="hw"><b>宿題</b> グループごとに議事録（Word→PDF）を提出。締切は次回の事前課題と同じ（<span data-due="day3">12/11（金）10:00</span>）。</p>
+      <p class="hw"><b>宿題</b> このコマの議事録は、<b>コマ 7と合同で1つ</b>にまとめて提出（下のコマ 7を参照）。</p>
     </div></li>
     <li class="slot"><div class="when">4限 前半<span class="koma">コマ 7</span></div><div class="body">
       <span class="badge">グループ</span>
       <p>議論から課題と解決方法を1つ選び、ホワイトボードに描いた4枚の図で起承転結を表現する。</p>
-      <p class="hw"><b>宿題</b> グループごとに議事録（Word→PDF）を提出。締切は次回の事前課題と同じ（<span data-due="day3">12/11（金）10:00</span>）。</p>
+      <p class="hw"><b>宿題</b> <b>コマ 6・7の合同の議事録</b>を、グループごとに1つ（Word→PDF）提出。締切は<span data-due="minutes2">12/18（金）10:00</span>。</p>
     </div></li>
     <li class="slot"><div class="when">4限 後半<span class="koma">コマ 8</span></div><div class="body">
       <span class="badge">グループ</span>
       <p>4枚の図を使って、紙芝居形式で発表します。</p>
-      <p class="hw"><b>宿題</b> グループごとに議事録（Word→PDF）を提出。締切は次回の事前課題と同じ（<span data-due="day3">12/11（金）10:00</span>）。</p>
+      <p class="hw"><b>宿題</b> グループごとに議事録（Word→PDF）を提出。締切は<span data-due="minutes2">12/18（金）10:00</span>。</p>
     </div></li>
   </ol>
 
   <div class="task post">
-    <div class="tag">事後課題 ／ 締切 <span data-due="day3">12/11（金）10:00</span> ／ Classroomのフォーム</div>
+    <div class="tag">事後課題 ／ 締切は項目ごと ／ Classroomのフォーム</div>
     <ul>
-      <li>2日目の議事録 ×3（グループ）</li>
-      <li>「科学技術と日本の将来」について、<b>3200字以内の作文</b>をWordで書く（個人）。4つのキーワードのうち<b>2つ以上</b>を使うこと。</li>
+      <li>2日目の議事録 ×2（グループ。コマ 6・7の合同分と、コマ 8の分）：締切 <b><span data-due="minutes2">12/18（金）10:00</span></b></li>
+      <li>「科学技術と日本の将来」について、<b>3200字以内の作文</b>をWordで書き、PDFに変換して提出（個人）。4つのキーワードのうち<b>2つ以上</b>を使うこと。締切 <b>2027年1月23日（土）正午</b></li>
     </ul>
-    <div class="hint">これが3日目の事前課題になります。</div>
   </div>
 </section>
 
-<!-- 3日目 -->
-<section class="day" id="day3">
-  <div class="day-head"><span class="n">3日目</span><span class="date" data-date="day3">2026.12.11（金）</span><span class="goal-line">作文を磨き、4枚のスライドで自分の論を発表する</span></div>
-
-  <div class="task pre">
-    <div class="tag">事前課題 ／ 締切 <span data-due="day3">12/11（金）10:00</span> ／ Classroomのフォーム</div>
-    <ul><li>2日目の事後課題（議事録×3、作文）を、授業日の午前10時までにフォームから提出する。</li></ul>
-  </div>
-
-  <ol class="slots">
-    <li class="slot"><div class="when">3限 前半<span class="koma">コマ 9</span></div><div class="body">
-      <span class="badge">グループ</span>
-      <p>お互いの作文について、グループで改善点を討論する。</p>
-    </div></li>
-    <li class="slot indiv"><div class="when">3限 後半<span class="koma">コマ 10</span></div><div class="body">
-      <span class="badge indiv">個人</span>
-      <p>作文を改善し、<b>4枚のppt</b>で起承転結を表現する。</p>
-    </div></li>
-    <li class="slot indiv"><div class="when">4限 前半<span class="koma">コマ 11</span></div><div class="body">
-      <span class="badge indiv">個人</span>
-      <p>引き続き、作文の改善とppt 4枚の作成。</p>
-    </div></li>
-    <li class="slot indiv"><div class="when">4限 後半<span class="koma">コマ 12</span></div><div class="body">
-      <span class="badge indiv">個人</span>
-      <p>pptをみんなの前で発表する。</p>
-    </div></li>
-  </ol>
+<!-- 最終提出（3日目の授業は日程変更でなくなったため、ここにまとめる） -->
+<section class="day" id="final">
+  <div class="day-head"><span class="n">最終提出</span><span class="date">授業なし ／ 各自で取り組む</span><span class="goal-line">作文を仕上げ、自分の論と4つの技術の理解をまとめて提出する</span></div>
 
   <div class="task post">
-    <div class="tag">事後課題（個人） ／ 締切 2027年1月25日（月）正午 ／ Classroomのフォーム</div>
+    <div class="tag">最終提出物（個人） ／ 締切 2027年1月23日（土）正午 ／ Classroomのフォーム</div>
     <ul>
-      <li>「科学技術と日本の将来」3200字以内の作文（PDF）</li>
-      <li>「科学技術と日本の将来」を表現したppt資料（PDF）</li>
-      <li>4つのキーワードについてのレポート：<b>各テーマA4で3枚、計12枚</b>をpptで作り、<b>1つのPDFファイル</b>に変換して提出する。
+      <li>「科学技術と日本の将来」3200字以内の作文（PDF）：締切 <b>2027年1月23日（土）正午</b>
+        <div class="hint">2日目の事後課題と同じものです。論文コンクールに応募する人は、コンクールの締切（1月22日（金）必着、Wordファイル）にも注意してください。</div>
+      </li>
+      <li>「科学技術と日本の将来」を表現したppt資料（PDF）：締切 <b>2027年1月23日（土）正午</b>
+        <div class="hint">作文の内容を<b>4枚のppt</b>にまとめ、起承転結を表現してください。</div>
+      </li>
+      <li>4つのキーワードについてのレポート：<b>各テーマA4で3枚、計12枚</b>をpptで作り、<b>1つのPDFファイル</b>に変換して提出する。締切 <b>2027年1月23日（土）正午</b>
         <div class="sub">
           <p>1日目の事後課題と同じく、論文の査読者（レビュアー）への回答を意識して、<b>2日目の発展調査の発表</b>で受けた<b>教員の講評・コメントに答える形</b>で構成してください。</p>
           <ol>
@@ -407,7 +389,7 @@ footer{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padd
 
 <section id="submit">
   <h2>成績評価のための提出物 <span class="en">Checklist</span></h2>
-  <p class="final">個人の最終提出物の締切：<span class="mono">2027年1月25日（月）正午</span>（Classroomのフォーム）</p>
+  <p class="final">個人の最終提出物の締切：<span class="mono">2027年1月23日（土）正午</span>（すべて共通 ／ Classroomのフォーム）</p>
   <p class="note">議事録と、1日目の調査・発展調査のpptは、授業期間中に提出したもので評価します。最終提出で出し直す必要はありません。</p>
   <ul class="checklist">
     <li><label for="c1"><input type="checkbox" id="c1"><span>議事録（1日目・2日目の各回分、授業期間中に提出）</span><span class="who">グループ</span></label></li>
@@ -456,8 +438,9 @@ footer{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padd
   }
 })();
 
-// ===== 授業日の設定：Aグループで使うときは、ここの3つの日付だけ書き換えてください =====
-var SEMINAR_DAYS = { day1:'2026-11-27', day2:'2026-12-04', day3:'2026-12-11' };
+// ===== 日付の設定：Aグループで使うときは、ここの日付だけ書き換えてください =====
+// day1・day2：授業日（事前課題はその日の10:00締切） ／ minutes2：2日目の議事録の締切日（10:00）
+var SEMINAR_DAYS = { day1:'2026-11-27', day2:'2026-12-04', minutes2:'2026-12-18' };
 // =========================================================================
 
 var WD='日月火水木金土';
@@ -483,9 +466,9 @@ var FILE_PREFIX=(function(d){ return String(d.getFullYear()).slice(2)+pad(d.getM
   var deadlines=[
     classDue('day1','1日目 事前課題（課題・調査）'),
     classDue('day2','2日目 事前課題（議事録×3・発展調査ppt）'),
-    classDue('day3','3日目 事前課題（議事録×3・作文）'),
+    classDue('minutes2','2日目の議事録×2'),
     {at:'2027-01-22T23:59:00+09:00',title:'論文コンクール応募（応募する人のみ）',when:'2027年1月22日（金）必着 ／ Wordファイル'},
-    {at:'2027-01-25T12:00:00+09:00',title:'個人の最終提出物',when:'2027年1月25日（月）正午'}
+    {at:'2027-01-23T12:00:00+09:00',title:'個人の最終提出物（作文・ppt・レポート）',when:'2027年1月23日（土）正午 ／ Classroomのフォームから提出'},
   ];
   var now=Date.now(), next=null;
   for(var i=0;i<deadlines.length;i++){ if(new Date(deadlines[i].at).getTime()>now){next=deadlines[i];break;} }
