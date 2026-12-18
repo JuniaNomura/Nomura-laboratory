@@ -2,6 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCollection, render } from "astro:content";
 import { withBase } from "../../utils/url";
+import { newsTagHref } from "../../utils/news";
 
 export async function getStaticPaths() {
   const news = await getCollection("news", ({ data }) => !data.draft);
@@ -29,7 +30,9 @@ const formatDate = (d: Date) =>
       post.data.tags.length > 0 && (
         <p>
           {post.data.tags.map((tag) => (
-            <span class="tag">{tag}</span>
+            <a class="tag" href={newsTagHref(tag)} title={`「${tag}」のニュースの一覧`}>
+              {tag}
+            </a>
           ))}
         </p>
       )
@@ -38,3 +41,12 @@ const formatDate = (d: Date) =>
   </article>
   <p><a href={withBase("/news/")}>← ニュース一覧に戻る</a></p>
 </BaseLayout>
+
+<style>
+  article .tag {
+    text-decoration: none;
+  }
+  article .tag:hover {
+    text-decoration: underline;
+  }
+</style>

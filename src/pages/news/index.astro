@@ -2,10 +2,18 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
 import { withBase } from "../../utils/url";
+import { newsTagHref } from "../../utils/news";
 
 const news = (await getCollection("news", ({ data }) => !data.draft)).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
 );
+
+// タグごとの件数。多い順に並べ、同じ件数なら名前順にする
+const tagCounts = new Map<string, number>();
+for (const post of news) {
+  for (const tag of post.data.tags) tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
+}
+const tags = [...tagCounts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "ja"));
 
 const formatDate = (d: Date) =>
   d.toLocaleDateString("ja-JP", { year: "numeric", month: "long", day: "numeric" });
@@ -15,12 +23,29 @@ const formatDate = (d: Date) =>
   <h1>ニュース</h1>
 
   {
+    tags.length > 0 && (
+      <div class="news-filter" role="group" aria-label="タグで絞り込む">
+        <button type="button" class="news-filter__btn" data-tag="" aria-pressed="true">
+          すべて<span class="news-filter__count">{news.length}</span>
+        </button>
+        {tags.map(([tag, count]) => (
+          <button type="button" class="news-filter__btn" data-tag={tag} aria-pressed="false">
+            {tag}
+            <span class="news-filter__count">{count}</span>
+          </button>
+        ))}
+      </div>
+    )
+  }
+  <p class="news-filter__status" id="news-status" aria-live="polite"></p>
+
+  {
     news.length === 0 ? (
       <p>お知らせはまだありません。</p>
     ) : (
-      <ul class="card-list">
+      <ul class="card-list" id="news-list">
         {news.map((post) => (
-          <li class="card">
+          <li class="card" data-tags={JSON.stringify(post.data.tags)}>
             <p class="card__meta">{formatDate(post.data.date)}</p>
             <h2 class="card__title">
               <a href={withBase(`/news/${post.id}/`)}>{post.data.title}</a>
@@ -29,7 +54,9 @@ const formatDate = (d: Date) =>
             {post.data.tags.length > 0 && (
               <p>
                 {post.data.tags.map((tag) => (
-                  <span class="tag">{tag}</span>
+                  <a class="tag" href={newsTagHref(tag)} data-tag={tag}>
+                    {tag}
+                  </a>
                 ))}
               </p>
             )}
@@ -39,3 +66,103 @@ const formatDate = (d: Date) =>
     )
   }
 </BaseLayout>
+
+<style>
+  .news-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0 0 0.75rem;
+  }
+  .news-filter__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    padding: 0.3rem 0.8rem;
+    border: 1px solid var(--color-accent);
+    border-radius: 999px;
+    background: var(--color-bg);
+    color: var(--color-accent);
+    font: inherit;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    cursor: pointer;
+  }
+  .news-filter__btn:hover {
+    background: var(--color-accent-bg);
+  }
+  .news-filter__btn:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  .news-filter__btn[aria-pressed="true"] {
+    background: var(--color-accent);
+    color: #fff;
+  }
+  .news-filter__count {
+    font-size: 0.75rem;
+    opacity: 0.8;
+  }
+  .news-filter__status {
+    min-height: 1.5em;
+    margin: 0 0 0.75rem;
+    color: var(--color-muted);
+    font-size: 0.9rem;
+  }
+  .card .tag {
+    text-decoration: none;
+  }
+  .card .tag:hover {
+    text-decoration: underline;
+  }
+</style>
+
+<script>
+  // タグで絞り込むための、最小限のスクリプト。
+  // 描画済みのニュースの表示・非表示を切り替えるだけで、通信は発生しない。
+  // 選んだタグは URL の ?tag= に残すので、記事のページのタグから飛んできたときや、
+  // URL を共有したときも、同じ絞り込みで開ける。
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>(".news-filter__btn"));
+  const cards = Array.from(document.querySelectorAll<HTMLElement>("#news-list > li[data-tags]"));
+  const status = document.getElementById("news-status");
+  const known = new Set(buttons.map((b) => b.dataset.tag ?? ""));
+
+  function apply(requested: string) {
+    const tag = known.has(requested) ? requested : "";
+    let shown = 0;
+    for (const card of cards) {
+      const tags: string[] = JSON.parse(card.dataset.tags ?? "[]");
+      const visible = tag === "" || tags.includes(tag);
+      card.hidden = !visible;
+      if (visible) shown++;
+    }
+    for (const button of buttons) {
+      button.setAttribute("aria-pressed", String((button.dataset.tag ?? "") === tag));
+    }
+    if (status) status.textContent = tag ? `「${tag}」のニュース：${shown}件` : "";
+
+    const url = new URL(location.href);
+    if (tag) url.searchParams.set("tag", tag);
+    else url.searchParams.delete("tag");
+    history.replaceState(null, "", url);
+  }
+
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      const tag = button.dataset.tag ?? "";
+      // 選んでいるタグをもう一度押したら、すべてに戻す
+      apply(button.getAttribute("aria-pressed") === "true" ? "" : tag);
+    });
+  }
+
+  // ニュースのカードの中のタグを押したときも、ページを移らずに絞り込む
+  for (const link of document.querySelectorAll<HTMLAnchorElement>("#news-list a.tag[data-tag]")) {
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      apply(link.dataset.tag ?? "");
+      document.querySelector(".news-filter")?.scrollIntoView({ block: "start" });
+    });
+  }
+
+  apply(new URLSearchParams(location.search).get("tag") ?? "");
+</script>
